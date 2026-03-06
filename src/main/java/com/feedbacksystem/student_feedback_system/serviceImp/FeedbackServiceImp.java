@@ -47,7 +47,7 @@ public class FeedbackServiceImp implements FeedbackService {
              if (!studentOpt.map(f->Role.STUDENT.equals(f.getRole())).orElse(false)) {
                 return new ResponseModel<>("Invalid student", false, null);
             }
-            User student = studentOpt.get();
+            User student = studentOpt.get();  //safe because passed above
 
             //validating course
             Optional<Course> courseOpt = courseRepository.findById(dto.getCourseId());
